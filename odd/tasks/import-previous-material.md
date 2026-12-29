@@ -31,7 +31,7 @@ frontend, observability/scripts/compose, and project status.
 ## Log
 
 - L1 (user): “Lee las instrucciones de AGENTS.md y docs/development/GENTLE_SHELL.md. Revisa el estado del proyecto, el roadmap y el backlog. Ejecuta las pruebas locales y comienza con la tarea P0-01, siguiendo las restricciones de seguridad y publicación del repositorio.”
-- L2 (user): “Esta es la ruta: /home/judainho/Desktop/openlicitdata/tesis-aliaga-agreda-licitdata Los documentos se encuentran aca: /home/judainho/Desktop/openlicitdata/documentos-tesis-revisados”
+- L2 (user): se recibieron las rutas locales del repositorio previo y de los documentos de tesis; las rutas absolutas se omiten de este registro público por la regla de no publicar ubicaciones privadas.
 - L3 (user): “Agregalos al gitignore, y crea todo lo necesario para avanzar con las fases.”
 - L4 (user): “Con respecto a P0-01, por ahora todo puede ser publicable, menos lo que evita el gitignore. Ahora podemos avanzar con lo demas?”
-- Evidence: prior repo has 621 Git-tracked files; `.atl/` (3 files) is the only ignored content. The prior repo's `scripts/verificar_secretos.py --arbol` returned exit 0 with “sin hallazgos”. New repo `.gitignore` excludes `tesis-aliaga-agreda-licitdata/`, `documentos-tesis-revisados/` and `**/inventory-private/`.
+- Evidence: prior repo has 621 Git-tracked files; `.atl/` (3 files) is the only ignored content. The prior repo's `scripts/verificar_secretos.py --arbol` returned exit 0 with “sin hallazgos”. New repo `.gitignore` excludes the local prior-material directories and the private inventory.

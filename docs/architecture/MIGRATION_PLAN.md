@@ -22,7 +22,7 @@ Criterios de inclusión: utilidad multi-país directa, pruebas unitarias offline
 | Contrato de conectores | `src/licitdata_research/connectors/base.py` | `ProcurementConnector` (`authenticate`, `health_check`, `search_procurements`, `get_procurement`, `list_documents`), `ConnectorCapabilities`, `CapabilityNotSupported` | `services/ingestion/` | **REUSE** | interfaz común; base para adaptar conectores |
 | Normalización OCDS común | `src/licitdata_research/connectors/common.py` | `ocds_to_procurement`, `extract_compiled_release`, `merge_ocds_releases` | `services/ingestion/` (dominio/normalización) | **REUSE** | `tests/unit/test_p3_streaming_merge_connectors.py` |
 | Conector Colombia | `src/licitdata_research/connectors/colombia/secop_socrata.py` | `ColombiaSecopConnector`, `normalize_process`, `normalize_contract`, `_documents_from_dataset` | `services/ingestion/` | **ADAPT** | ya existe implementación CO en `legacy/licitdata/backend`; evitar duplicar y reconciliar modelos |
-| Conector Paraguay | `src/licitdata_research/connectors/paraguay/dncp_ocds.py` | `ParaguayDncpConnector` (search/processes, OCDS record, documentos) | `services/ingestion/` | **REUSE** (tras ADR) | `tests/unit/test_connectors_parsing.py`; OAuth pendiente |
+| Conector Paraguay | `src/licitdata_research/connectors/paraguay/dncp_ocds.py` | `ParaguayDncpConnector` (search/processes, OCDS record, documentos) | `services/ingestion/` | **REUSE** (tras ADR) | `tests/unit/test_connectors_parsing.py`; aplicación OAuth registrada en DNCP, credenciales y flujo pendientes de validar |
 | Conector Uruguay | `src/licitdata_research/connectors/uruguay/arce_ocds.py` | `UruguayArceConnector`, `parse_rss`, fusión de releases y caché por URL | `services/ingestion/` | **REUSE** (tras ADR) | requiere fusión de releases y caché persistente |
 | Conector Perú | `src/licitdata_research/connectors/peru/oece_ocds.py` | `PeruOeceConnector`, `list_files`, documentos OCDS | `services/ingestion/` | **REUSE** (tras ADR) | `tests/unit/test_connectors_parsing.py`; manejo de 403 lógico |
 | Conectores Chile/Ecuador | `connectors/chile/mercadopublico_ocds.py`, `mercadopublico.py`, `ecuador/sercop.py` | OCDS anónimo Chile; conector Ecuador bloqueado | — | **DEFER** | fuera del alcance inicial (ADR-002); Chile solo metadatos |
@@ -80,7 +80,7 @@ Criterios de inclusión: utilidad multi-país directa, pruebas unitarias offline
 ## 6. Bloqueos que impiden cerrar la migración ahora
 
 - Aprobación de ADR de arquitectura/stack en este monorepo.
-- OAuth de Paraguay (acción humana).
+- OAuth de Paraguay: aplicación registrada en DNCP, credenciales y flujo OAuth aún no validados.
 - Licencias de documentos CO/PY/UY/PE (`NOT_VERIFIED`).
 - Campaña continua de 72 h no completada.
 - Revisión de datos personales y permisos de publicación sobre muestras y evidencia bruta.

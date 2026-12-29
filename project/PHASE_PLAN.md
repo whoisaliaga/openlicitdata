@@ -18,7 +18,7 @@ Este documento ordena el trabajo del [ROADMAP](ROADMAP.md) y del [BACKLOG](BACKL
 | 1 | Reformulación de tesis | Pendiente de asesor (P0-04) | Acordar título, problema, objetivos y alcance con asesor/coautor |
 | 2 | Producto | Borrador PROPOSED (P0-05) | Revisar y aprobar PRD con MVP, cuotas, costos y privacidad |
 | 3 | Literatura | Protocolo PROPOSED (P0-06) | Completar búsqueda, referencias verificadas y matriz de antecedentes |
-| 4 | Arquitectura | Correspondencia previa PROPOSED (P0-07) | Requisitos medibles, alternativas y ADR aceptados |
+| 4 | Arquitectura | Auditoría técnica integral completa; correspondencia previa y plan de migración PROPOSED (P0-07) | Requisitos medibles, alternativas y ADR aceptados |
 | 5 | Implementación | Bloqueada por decisiones de fases 1–4 | No iniciar servicios sin ADR y autorización |
 | 6 | Procesamiento IA | Bloqueada por fases 1–5 | No iniciar entrenamiento ni cuota de inferencia sin autorización |
 | 7 | Escritorio | Bloqueada por fases 1–5 | Selección de tecnología pendiente de ADR |
@@ -47,7 +47,7 @@ Este documento ordena el trabajo del [ROADMAP](ROADMAP.md) y del [BACKLOG](BACKL
   - [x] Sincronización documentada: CO `fecha_carga`; PY ventana de fechas; UY ventana rodante de 500 releases + feed mensual sin cursor; PE `publishedDate`.
   - [x] Límites técnicos documentados a partir de `research-repo` y `legacy/licitdata/docs/02-requirements/limitations-and-future-work.md`.
   - [x] Licencias de metadatos verificadas y licencias documentales NOT_VERIFIED en CO/PY/UY/PE.
-  - [x] Bloqueos explícitos: OAuth PY no creado; campaña de 72 h no completada; descargas masivas de PE y archivos > 6 MB de PY no validadas; CL/EC requieren solicitud institucional.
+  - [x] Bloqueos explícitos: aplicación OAuth PY registrada en DNCP pero credenciales/flujo sin validar; campaña de 72 h no completada; descargas masivas de PE y archivos > 6 MB de PY no validadas; CL/EC requieren solicitud institucional.
   - [ ] Validación viva adicional de fuentes: requiere autorización explícita; no ejecutada en esta tarea.
 
 ### Fase 1 — Reformulación de tesis
@@ -61,7 +61,7 @@ Este documento ordena el trabajo del [ROADMAP](ROADMAP.md) y del [BACKLOG](BACKL
 
 - **P0-05 (borrador PROPOSED).** `docs/product/PRD.md` contiene MVP, usuarios, cuotas heredadas como propuestas, privacidad, criterios de salida y decisiones abiertas.
 - **P0-06 (protocolo PROPOSED).** `research/literature-review/PROTOCOL.md`; faltan búsquedas, referencias verificadas y matriz de antecedentes.
-- **P0-07 (análisis PROPOSED).** `docs/architecture/LEGACY_MAPPING.md` y `docs/architecture/MIGRATION_PLAN.md` con inventario de conectores, modelos, sincronización, scripts y secuencia de migración selectiva; faltan requisitos medibles, análisis de alternativas y ADR aceptados.
+- **P0-07 (análisis PROPOSED).** `docs/architecture/TECHNICAL_AUDIT.md` (veredicto y matriz de decisiones), `docs/architecture/LEGACY_MAPPING.md` y `docs/architecture/MIGRATION_PLAN.md` con inventario de conectores, modelos, sincronización, scripts y secuencia de migración selectiva; faltan requisitos medibles, análisis de alternativas y ADR aceptados.
 - Toda decisión técnica pendiente se documenta como propuesta, nunca como hecho aprobado.
 
 ### Fases 5–8 — Implementación, IA, escritorio y evaluación

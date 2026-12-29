@@ -24,4 +24,4 @@ Feature branch: `docs/p0-01-import-inventory`
 
 - L1 (user): “Avanza con todo lo que tenemos, hasta tener un avance considerable.”
 - Evidence: prior repo search for DNCP/ARCE/SEACE/OECE/Paraguay/Uruguay/OAuth returned no matches; only SECOP II Colombia is implemented in `legacy/licitdata/`. Prior repo secret checker returned exit 0. Local checks passed.
-- Deliverables: private `inventory-private/evidence_manifest.csv`, `PHASE0_SOURCE_AUDIT.md`, `MANUSCRIPT_REVIEW.md`; public `research/data-sources/README.md`, `docs/product/PRD.md`, `docs/architecture/LEGACY_MAPPING.md`, `research/literature-review/PROTOCOL.md`.
+- Deliverables: private inventory artifacts kept outside Git (evidence manifest, Phase 0 source audit, manuscript review); public `research/data-sources/README.md`, `docs/product/PRD.md`, `docs/architecture/LEGACY_MAPPING.md`, `research/literature-review/PROTOCOL.md`.
