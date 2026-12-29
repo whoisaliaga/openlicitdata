@@ -5,3 +5,5 @@ Estado: PROPOSED. La arquitectura preliminar separa adquisición, gestión de da
 Antes de implementar: definir requisitos medibles, describir flujos, evaluar distribución de cargas, costos, seguridad, resiliencia y alternativas. Documentar diagramas versionables y ADR. No seleccionar tecnologías de forma automática.
 
 No incluir IP públicas, topologías operativas sensibles ni secretos reales en diagramas o configuración.
+
+Material de referencia: [correspondencia con el repositorio previo](LEGACY_MAPPING.md) (PROPOSED, no constituye aprobación de stack).

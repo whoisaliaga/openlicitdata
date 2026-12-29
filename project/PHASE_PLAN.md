@@ -14,11 +14,11 @@ Este documento ordena el trabajo del [ROADMAP](ROADMAP.md) y del [BACKLOG](BACKL
 
 | Fase | Hito del roadmap | Estado | Próxima acción autorizada |
 |---|---|---|---|
-| 0 | Fuentes de datos | En curso (P0-01) | Inventario privado completo; pendiente aprobar el listado de archivos a publicar y continuar con P0-02/P0-03 |
-| 1 | Reformulación de tesis | Pendiente (P0-04) | Acordar título, problema, objetivos y alcance con asesor/coautor |
-| 2 | Producto | Pendiente (P0-05) | Elaborar PRD con MVP, cuotas, costos y privacidad |
-| 3 | Literatura | Pendiente (P0-06) | Definir protocolo y matriz de antecedentes |
-| 4 | Arquitectura | Pendiente (P0-07) | Requisitos medibles, alternativas y ADR aceptados |
+| 0 | Fuentes de datos | P0-01 y P0-02 completas; P0-03 parcial/bloqueada | Validar licencias y OAuth PY con autorización antes de pruebas vivas |
+| 1 | Reformulación de tesis | Pendiente de asesor (P0-04) | Acordar título, problema, objetivos y alcance con asesor/coautor |
+| 2 | Producto | Borrador PROPOSED (P0-05) | Revisar y aprobar PRD con MVP, cuotas, costos y privacidad |
+| 3 | Literatura | Protocolo PROPOSED (P0-06) | Completar búsqueda, referencias verificadas y matriz de antecedentes |
+| 4 | Arquitectura | Correspondencia previa PROPOSED (P0-07) | Requisitos medibles, alternativas y ADR aceptados |
 | 5 | Implementación | Bloqueada por decisiones de fases 1–4 | No iniciar servicios sin ADR y autorización |
 | 6 | Procesamiento IA | Bloqueada por fases 1–5 | No iniciar entrenamiento ni cuota de inferencia sin autorización |
 | 7 | Escritorio | Bloqueada por fases 1–5 | Selección de tecnología pendiente de ADR |
@@ -36,20 +36,28 @@ Este documento ordena el trabajo del [ROADMAP](ROADMAP.md) y del [BACKLOG](BACKL
   - [x] Secretos y material inédito excluidos por defecto.
   - [x] Listado de archivos autorizados para publicar aprobado por el propietario (todo el material rastreado salvo lo excluido por `.gitignore`).
   - [x] Importación verificada: 621 archivos en `legacy/licitdata/`, hashes coincidentes, sin `.git/` ni `.atl/`, escaneo de credenciales sin hallazgos.
-- **P0-02.** Revisar evidencia de Fase 0 y preparar un resumen autorizado.
-- **P0-03.** Cerrar pendientes de fuentes: OAuth de Paraguay si está autorizado, sincronización, licencias y límites; documentar bloqueos.
+- **P0-02 (completa).** Evidencia de Fase 0 manifiestada y resumida de forma autorizada:
+  - [x] Manifiesto privado con hashes, revisión y fuentes (13 evidencias, fuera de Git).
+  - [x] Resumen autorizado en `research/data-sources/README.md`.
+  - [x] Original preservado fuera de Git.
+- **P0-03 (parcial / bloqueada).** Pendientes de fuentes:
+  - [x] Sincronización documentada: solo Colombia/SECOP II (`SYNC_DIAS_ATRAS=2`, `SYNC_INTERVAL_HOURS=24`).
+  - [x] Límites técnicos documentados a partir de `legacy/licitdata/docs/02-requirements/limitations-and-future-work.md` y `shared/config.py`.
+  - [x] Bloqueos explícitos: PY/UY/PE sin implementación en material previo; OAuth PY NOT_VERIFIED; licencias y límites externos NOT_VERIFIED.
+  - [ ] Validación viva de fuentes: requiere autorización explícita adicional; no ejecutada.
 
 ### Fase 1 — Reformulación de tesis
 
-- **P0-04.** Acordar con asesor/coautor el título, el problema, los objetivos, el alcance y los criterios de evaluación.
+- **P0-04 (pendiente de asesor/coautor).** Se preparó una revisión privada del manuscrito previo; no se publicó contenido inédito.
+- Acordar título, problema, objetivos, alcance y criterios de evaluación.
 - Actualizar `thesis/` y `project/TRACEABILITY.csv` únicamente con lo acordado.
 - Compilar el borrador con `cd thesis && latexmk -pdf main.tex` cuando TeX esté disponible.
 
 ### Fases 2–4 — Producto, literatura y arquitectura
 
-- **P0-05.** PRD con MVP, cuotas, costos, privacidad y criterios de salida.
-- **P0-06.** Protocolo de revisión de literatura, referencias verificadas y matriz de antecedentes.
-- **P0-07.** Requisitos medibles, análisis de alternativas y ADR aceptados.
+- **P0-05 (borrador PROPOSED).** `docs/product/PRD.md` contiene MVP, usuarios, cuotas heredadas como propuestas, privacidad, criterios de salida y decisiones abiertas.
+- **P0-06 (protocolo PROPOSED).** `research/literature-review/PROTOCOL.md`; faltan búsquedas, referencias verificadas y matriz de antecedentes.
+- **P0-07 (análisis PROPOSED).** `docs/architecture/LEGACY_MAPPING.md`; faltan requisitos medibles, análisis de alternativas y ADR aceptados.
 - Toda decisión técnica pendiente se documenta como propuesta, nunca como hecho aprobado.
 
 ### Fases 5–8 — Implementación, IA, escritorio y evaluación
