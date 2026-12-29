@@ -16,3 +16,5 @@
 | 11 | Sustentación | Presentación, evidencia y defensa revisadas |
 
 La publicación y eventual apertura del código no son requisitos para aprobar la tesis. Las fases 1–3 pueden solaparse; no implementar tecnologías sin decisión técnica.
+
+El orden operativo, los criterios de avance y la lista de verificación por fase están en [PHASE_PLAN.md](PHASE_PLAN.md).

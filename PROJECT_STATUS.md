@@ -21,8 +21,14 @@ Base pública de coordinación. Solo se registran aquí avances autorizados; el 
 | Aplicación / Cloud / IA | No implementados en este repositorio | No comenzar despliegues |
 | Evaluación | Pendiente | Acordar protocolo, recursos y límites |
 
-## Próxima tarea (P0-01)
+## P0-01 — Inventario de material previo
 
-Inventariar material previo en modo lectura fuera de Git; proponer una migración selectiva revisada por el propietario. Mantener credenciales, originales, ubicaciones privadas y resultados inéditos fuera del repositorio público. Registrar aquí únicamente un resumen autorizado.
+- **Estado:** inventario privado generado en modo lectura, fuera de Git (directorio local ignorado).
+- **Repositorio previo inspeccionado:** 624 archivos clasificados; revisión y hashes conservados en el inventario privado fuera de Git.
+- **Documentos de tesis:** manuscrito editable `.docx` y versión `.pdf` identificados y conservados fuera de Git; no se copió contenido al repositorio.
+- **Nombres sensibles:** 7 rutas detectadas por nombre (contenido no leído) y excluidas de publicación por defecto.
+- **Licencia del repo previo:** propietaria / "All rights reserved"; publicación requiere autorización expresa del propietario.
+- **Listado de archivos autorizados para publicar:** vacío; pendiente de aprobación explícita del propietario. No se importó ningún archivo.
+- **Plan:** ver [project/PHASE_PLAN.md](project/PHASE_PLAN.md).
 
-La privacidad, licencias, financiación y permisos son condiciones de publicación, no logros ya verificados.
+Mantener credenciales, originales, ubicaciones privadas y resultados inéditos fuera del repositorio público. La privacidad, licencias, financiación y permisos son condiciones de publicación, no logros ya verificados.

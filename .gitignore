@@ -72,3 +72,7 @@ thesis/original/*
 **/manuscript-private/
 **/drafts-private/
 **/inventory-private/
+
+# Material previo en revisión local: no publicar sin aprobación expresa
+tesis-aliaga-agreda-licitdata/
+documentos-tesis-revisados/
