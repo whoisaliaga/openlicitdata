@@ -14,11 +14,19 @@ Feature branch: `docs/p0-01-import-inventory`
 
 | ID | Specs | Task | Route | Commit |
 |---|---|---|---|---|
-| T1 | S1-S5 | Create ODD tracking document and visible task list | inline | (this commit) |
-| T2 | S1-S2 | Import prior repository tracked material under `legacy/licitdata/`, excluding ignored/private files | inline | pending |
-| T3 | S1-S4 | Verify import scope: no `.git`, no `.atl`, no manuscript, no private inventory, no ignored paths | inline | pending |
-| T4 | S5 | Update README, PROJECT_STATUS, BACKLOG, CHANGELOG and PHASE_PLAN with authorized summary | inline | pending |
-| T5 | S1-S5 | Run local checks and the prior repo's secret checker; commit in reviewable slices | inline | pending |
+| T1 | S1-S5 | Create ODD tracking document and visible task list | inline | `3136674` |
+| T2 | S1-S2 | Import prior repository tracked material under `legacy/licitdata/`, excluding ignored/private files | inline | `3136674`, `3a4bf9d`, `baab2ff`, `35bac0a` |
+| T3 | S1-S4 | Verify import scope: no `.git`, no `.atl`, no manuscript, no private inventory, no ignored paths | inline | `3136674`..`35bac0a` |
+| T4 | S5 | Update README, PROJECT_STATUS, BACKLOG, CHANGELOG and PHASE_PLAN with authorized summary | inline | `ff70200` |
+| T5 | S1-S5 | Run local checks and the prior repo's secret checker; commit in reviewable slices | inline | `3136674`..`ff70200` |
+
+## Slice boundary
+
+The import exceeds the ~400 authored changed lines guideline (78,740 authored
+changed lines across `3136674`..`ff70200`, lock files excluded). It is
+intentionally split into four domain slices plus one project-status slice so
+each area can be reviewed separately: documentation/metadata, backend,
+frontend, observability/scripts/compose, and project status.
 
 ## Log
 
