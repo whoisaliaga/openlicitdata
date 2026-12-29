@@ -14,11 +14,11 @@ Base pública de coordinación. Solo se registran aquí avances autorizados; el 
 | Área | Estado | Acción |
 |---|---|---|
 | Tesis original | Conservada fuera del repositorio | Inventariar de forma privada |
-| Investigación de fuentes | Trabajo previo pendiente de revisión; no importado aquí | Auditar evidencia y derechos de publicación |
+| Investigación de fuentes | Trabajo previo pendiente de revisión | Auditar evidencia y derechos de publicación |
 | Fuentes de cuatro países | Seleccionadas como candidatas; cobertura no certificada aquí | Validar APIs, documentos, licencias y sincronización |
 | Tesis de título | Reformulación propuesta | Definir pregunta, objetivos y contribución con el asesor |
 | PRD / arquitectura | Pendientes | Preparar requisitos, alternativas y ADR |
-| Aplicación / Cloud / IA | No implementados en este repositorio | No comenzar despliegues |
+| Aplicación / Cloud / IA | Material previo importado como referencia en `legacy/licitdata/` | No comenzar despliegues sin ADR y autorización |
 | Evaluación | Pendiente | Acordar protocolo, recursos y límites |
 
 ## P0-01 — Inventario de material previo
@@ -28,7 +28,10 @@ Base pública de coordinación. Solo se registran aquí avances autorizados; el 
 - **Documentos de tesis:** manuscrito editable `.docx` y versión `.pdf` identificados y conservados fuera de Git; no se copió contenido al repositorio.
 - **Nombres sensibles:** 7 rutas detectadas por nombre (contenido no leído) y excluidas de publicación por defecto.
 - **Licencia del repo previo:** propietaria / "All rights reserved"; publicación requiere autorización expresa del propietario.
-- **Listado de archivos autorizados para publicar:** vacío; pendiente de aprobación explícita del propietario. No se importó ningún archivo.
+- **Listado autorizado:** aprobado por el propietario el 2026-12-29: todo el material rastreado del repositorio previo salvo lo excluido por `.gitignore`.
+- **Importación:** 621 archivos rastreados copiados fielmente a `legacy/licitdata/` (sin `.git/` ni `.atl/`; hashes verificados). El manuscrito, el inventario privado y los directorios locales ignorados permanecen fuera de Git.
+- **Verificación:** `legacy/licitdata/scripts/verificar_secretos.py --arbol` → “sin hallazgos” (exit 0).
+- **Alcance:** material de referencia; no constituye stack aprobado ni servicio desplegado.
 - **Plan:** ver [project/PHASE_PLAN.md](project/PHASE_PLAN.md).
 
 Mantener credenciales, originales, ubicaciones privadas y resultados inéditos fuera del repositorio público. La privacidad, licencias, financiación y permisos son condiciones de publicación, no logros ya verificados.

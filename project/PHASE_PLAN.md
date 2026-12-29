@@ -31,11 +31,11 @@ Este documento ordena el trabajo del [ROADMAP](ROADMAP.md) y del [BACKLOG](BACKL
 
 ### Fase 0 — Fuentes de datos
 
-- **P0-01 (en curso).** Inventario privado y verificación de hashes fuera de Git. Checklist de aceptación:
+- **P0-01 (completa).** Inventario privado, aprobación del propietario e importación verificada del material previo rastreado. Checklist de aceptación:
   - [x] Inventario privado de archivos y revisiones generado en directorio ignorado.
   - [x] Secretos y material inédito excluidos por defecto.
-  - [ ] Listado de archivos autorizados para publicar aprobado por el propietario.
-  - [ ] Importación selectiva revisada y verificada, si se aprueba.
+  - [x] Listado de archivos autorizados para publicar aprobado por el propietario (todo el material rastreado salvo lo excluido por `.gitignore`).
+  - [x] Importación verificada: 621 archivos en `legacy/licitdata/`, hashes coincidentes, sin `.git/` ni `.atl/`, escaneo de credenciales sin hallazgos.
 - **P0-02.** Revisar evidencia de Fase 0 y preparar un resumen autorizado.
 - **P0-03.** Cerrar pendientes de fuentes: OAuth de Paraguay si está autorizado, sincronización, licencias y límites; documentar bloqueos.
 

@@ -4,7 +4,7 @@ Estado inicial: pendiente, salvo lo documentado como resultado previo en PROJECT
 
 | ID | Prioridad | Tarea | Criterio de aceptación | Estado |
 |---|---|---|---|---|
-| P0-01 | P0 | Inventariar tesis y repositorios previos | Inventario privado de rutas y revisiones; listado de archivos autorizados para publicar; secretos excluidos | En curso: inventario privado completo; listado a publicar pendiente de aprobación del propietario; ningún archivo importado |
+| P0-01 | P0 | Inventariar tesis y repositorios previos | Inventario privado de rutas y revisiones; listado de archivos autorizados para publicar; secretos excluidos | Completa: inventario privado; listado aprobado por propietario; 621 archivos rastreados importados a `legacy/licitdata/`; hashes y escaneo de credenciales sin hallazgos |
 | P0-02 | P0 | Revisar evidencia de Fase 0 y preparar resumen autorizado | Manifiesto privado con hashes/revisiones y fuentes; resúmenes autorizados; original preservado | Pendiente |
 | P0-03 | P0 | Cerrar pendientes de fuentes | OAuth PY validado (si autorizado), sincronización, licencias y límites documentados; bloqueos explícitos | Pendiente |
 | P0-04 | P0 | Reformular Capítulo I | Título, problema, objetivos, alcance y criterios acordados con asesor/coautor | Pendiente |

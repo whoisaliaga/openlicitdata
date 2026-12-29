@@ -2,7 +2,7 @@
 
 Monorepositorio público de investigación y desarrollo para una tesis de titulación en Ingeniería de las Telecomunicaciones. OpenLicitData es el caso de aplicación: una futura plataforma de escritorio gratuita para consultar y analizar contratación pública de Colombia, Paraguay, Uruguay y Perú mediante una infraestructura Cloud e IA.
 
-**Estado:** inicialización. No hay servicios desplegados ni aplicación lista para distribución. Las decisiones técnicas no aprobadas permanecen como propuestas.
+**Estado:** inicialización. No hay servicios desplegados ni aplicación lista para distribución. Se importó el material previo rastreado del repositorio anterior como referencia en `legacy/licitdata/`; las decisiones técnicas no aprobadas permanecen como propuestas.
 
 ## Inicio rápido
 
@@ -18,6 +18,7 @@ Para compilar el borrador académico: `cd thesis && latexmk -pdf main.tex`. Se r
 | Ruta | Responsabilidad |
 |---|---|
 | thesis/ | Manuscrito académico, referencias, figuras y anexos |
+| legacy/licitdata/ | Material previo importado con autorización; referencia, no stack aprobado |
 | apps/desktop/ | Cliente de escritorio; tecnología pendiente de selección |
 | services/ | Adquisición, API, procesamiento documental e inferencia |
 | infrastructure/ | Diseño de infraestructura de nube híbrida y configuración reproducible |
