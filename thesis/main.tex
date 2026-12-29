@@ -1,0 +1,31 @@
+\documentclass[12pt,a4paper]{report}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish]{babel}
+\usepackage[a4paper,margin=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[hidelinks]{hyperref}
+\input{metadata}
+\begin{document}
+\maketitle
+\pagenumbering{roman}
+\chapter*{Resumen}
+\input{sections/resumen}
+\chapter*{Abstract}
+\input{sections/abstract}
+\tableofcontents
+\clearpage
+\pagenumbering{arabic}
+\input{chapters/01-problem}
+\input{chapters/02-theoretical-framework}
+\input{chapters/03-architecture}
+\input{chapters/04-evaluation}
+\chapter*{Conclusiones y recomendaciones}
+\addcontentsline{toc}{chapter}{Conclusiones y recomendaciones}
+\input{sections/conclusions}
+\bibliographystyle{plain}
+\bibliography{references/bibliography}
+\appendix
+\input{appendices/00-evidence}
+\end{document}
