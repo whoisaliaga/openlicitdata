@@ -24,14 +24,14 @@ Feature branch: `docs/p0-01-import-inventory`
 
 | ID | Specs | Task | Route | Commit |
 |---|---|---|---|---|
-| T1 | S1-S4 | Preliminary corrections: Paraguay OAuth, research `.gitignore`, phase 0.1/0.3 config drift, document metric reconciliation | inline | pending |
-| T2 | S5 | Backend audit including static import graph, modules, contracts, concurrency and reusable modules | inline | pending |
-| T3 | S6 | Frontend audit including React/Vite, auth, accessibility and desktop compatibility | inline | pending |
-| T4 | S7-S8 | Data acquisition and document-processing audits, including SECOP II comparison | inline | pending |
-| T5 | S9-S11 | AI, data/storage and cloud infrastructure audits | inline | pending |
-| T6 | S12-S14 | Security review, private sensitive report and evidence-based decision matrix | inline | pending |
-| T7 | S13 | Test audit and safe local controls | inline | pending |
-| T8 | S15 | Write public audit, update project docs, commit and push | inline | pending |
+| T1 | S1-S4 | Preliminary corrections: Paraguay OAuth, research `.gitignore`, phase 0.1/0.3 config drift, document metric reconciliation | inline | `49cf9f1` |
+| T2 | S5 | Backend audit including static import graph, modules, contracts, concurrency and reusable modules | inline | `49cf9f1` |
+| T3 | S6 | Frontend audit including React/Vite, auth, accessibility and desktop compatibility | inline | `49cf9f1` |
+| T4 | S7-S8 | Data acquisition and document-processing audits, including SECOP II comparison | inline | `49cf9f1` |
+| T5 | S9-S11 | AI, data/storage and cloud infrastructure audits | inline | `49cf9f1` |
+| T6 | S12-S14 | Security review, private sensitive report and evidence-based decision matrix | inline | `49cf9f1` |
+| T7 | S13 | Test audit and safe local controls | inline | `49cf9f1` |
+| T8 | S15 | Write public audit, update project docs, commit and push | inline | `49cf9f1` |
 
 ## Log
 
