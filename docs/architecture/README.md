@@ -6,4 +6,4 @@ Antes de implementar: definir requisitos medibles, describir flujos, evaluar dis
 
 No incluir IP públicas, topologías operativas sensibles ni secretos reales en diagramas o configuración.
 
-Material de referencia: [correspondencia con el repositorio previo](LEGACY_MAPPING.md) (PROPOSED, no constituye aprobación de stack).
+Material de referencia: [correspondencia con el repositorio previo](LEGACY_MAPPING.md) y [plan de migración selectiva del código de investigación](MIGRATION_PLAN.md) (ambos PROPOSED; no constituyen aprobación de stack ni migración ejecutada).

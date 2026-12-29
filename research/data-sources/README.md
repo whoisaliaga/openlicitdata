@@ -1,33 +1,66 @@
 # Investigación de fuentes de datos
 
-Estado: **PROPOSED / en revisión**. Este documento resume únicamente evidencia técnica verificable del material previo importado en `legacy/licitdata/`. No certifica acceso operativo, licencias ni disponibilidad actual de las fuentes.
+Estado: **PROPOSED / consolidado para revisión**. Documento basado en el repositorio independiente de investigación de adquisición de datos (`research-repo`, rama `master`, commit `04acc5f5aba44c975473c33d460f042f9b879279`, 13 commits) fases 0.1, 0.2 y 0.3.
 
-## Matriz de países
+Las referencias `research-repo:<ruta>` apuntan a archivos de ese repositorio independiente, cuyo manifiesto privado de hashes está fuera de Git. No se copiaron evidencias brutas, muestras documentales ni resultados sin revisar a este monorepo.
 
-| País | Fuente principal candidata | Estado | Evidencia | Bloqueo o siguiente paso |
-|---|---|---|---|---|
-| CO | SECOP II / datos.gov.co (SODA/Socrata) | **DOCUMENTED** en material previo | `legacy/licitdata/docs/06-data/data-sources.md`; `backend/src/licitdata/modules/ingesta/infrastructure/soda.py` (datasets `p6dx-8zbt` y `hgi6-6wh3`); `backend/src/licitdata/modules/documentos/infrastructure/archivos.py` (archivos `dmgg-8hin`, `nbae-kzan`, `3skv-9na7`, `kgcd-kt7i`, `f8va-cf4m`); `backend/src/licitdata/modules/ofertas/infrastructure/soda.py` (`hgi6-6wh3`) | Validar términos y licencias de publicación; no se ejecutaron llamadas vivas en esta sesión |
-| PY | DNCP / OCDS | **NOT_VERIFIED** | Sin implementación ni referencias en el material previo (búsquedas de `DNCP`, `Paraguay`, `OAuth` sin coincidencias) | OAuth de Paraguay no validado; requiere autorización explícita para pruebas acotadas y documentar licencia y límites |
-| UY | ARCE / OCDS | **NOT_VERIFIED** | Sin implementación ni referencias en el material previo (búsquedas de `ARCE`, `Uruguay` sin coincidencias) | Requiere estudio de API oficial, licencia y límites; sin pruebas vivas |
-| PE | OECE / SEACE OCDS | **NOT_VERIFIED** | Sin implementación ni referencias en el material previo (búsquedas de `OECE`, `SEACE` sin coincidencias) | Requiere estudio de API oficial, licencia y límites; sin pruebas vivas |
+## 1. Distinción crítica: fuente validada vs implementación en LicitData
 
-Chile y Ecuador quedan fuera del alcance inicial según [ADR-002](../../docs/adr/ADR-002-scope.md).
+| País | Validación experimental de la fuente (`research-repo`) | Implementación en LicitData previo (`legacy/licitdata/`) | Implementación en este monorepo |
+|---|---|---|---|
+| Colombia (CO) | **VERIFIED**: metadatos y documentos (muestra acotada) | **SÍ**: módulos `ingesta`, `documentos`, `ofertas` sobre SECOP II (`p6dx-8zbt`, `hgi6-6wh3`, archivos `dmgg-8hin` y anuales) | No implementada; el material previo es referencia |
+| Paraguay (PY) | **VERIFIED**: metadatos y documentos (muestra acotada) | **NO**: sin código ni referencias DNCP en el material previo | No implementada; solo conector experimental en `research-repo` |
+| Uruguay (UY) | **VERIFIED**: metadatos y documentos (muestra acotada) | **NO**: sin código ni referencias ARCE en el material previo | No implementada; solo conector experimental en `research-repo` |
+| Perú (PE) | **VERIFIED**: metadatos y documentos (muestra acotada) | **NO**: sin código ni referencias OECE/SEACE en el material previo | No implementada; solo conector experimental en `research-repo` |
+| Chile (CL) | **READY_METADATA**: OCDS anónimo verificado; documentos bloqueados por reCAPTCHA Enterprise | **NO** | No implementada; fuera del alcance inicial (ADR-002) |
+| Ecuador (EC) | **BLOCKED**: hosts oficiales inaccesibles; solo espejo histórico OCP | **NO** | No implementada; fuera del alcance inicial (ADR-002) |
 
-## Sincronización
+Conclusión: la evidencia experimental demuestra que las fuentes de CO, PY, UY y PE permiten obtener metadatos y documentos dentro de muestras definidas. Eso **no** equivale a tener conectores productivos en LicitData: solo Colombia está implementada en el material previo, y ningún país está implementado aún en el monorepo nuevo.
 
-- El material previo implementa sincronización únicamente para **Colombia / SECOP II** mediante SODA/Socrata (`https://www.datos.gov.co/resource`).
-- Parámetros documentados en `legacy/licitdata/backend/src/licitdata/shared/config.py`: `SYNC_DIAS_ATRAS=2`, `SYNC_INTERVAL_HOURS=24`, `SYNC_ENABLED=true`, `DOCUMENTO_MAX_MB=50`, `DOCUMENTOS_MAX_DESCARGA=40`.
-- No existe sincronización implementada para Paraguay, Uruguay ni Perú.
-- No se ejecutó ninguna sincronización real ni prueba contra servicios externos.
+## 2. Consolidado por país (fases 0.1–0.3 del `research-repo`)
 
-## Licencias y límites
+| País | Fuente primaria | Metadatos | Documentos | Sincronización incremental | Acceso / autenticación | Licencia de metadatos | Licencia de documentos | Readiness final |
+|---|---|---|---|---|---|---|---|---|
+| CO | datos.gov.co Socrata SECOP II: `p6dx-8zbt` (procesos), `jbjy-vk9h` (contratos), `dmgg-8hin` (archivos) | **VERIFIED** | **VERIFIED** (17/18 descargas válidas) | **VERIFIED** (watermark `fecha_carga`; segunda ejecución: 0 nuevas) | Anónimo; `X-App-Token` opcional; archivos con User-Agent de navegador; portal HTML con WAF+reCAPTCHA | CC BY-SA 4.0 | **NOT_VERIFIED** | `READY_DOCUMENTS` |
+| PY | DNCP API v3 OCDS 1.1 (`/datos/api/v3/doc`) | **VERIFIED** | **VERIFIED** (17/18 descargas válidas; 202 URLs + 20 HTML de convocatoria excluidas) | **VERIFIED** (ventana `fecha_desde`/`fecha_hasta`; segunda ejecución idempotente) | Anónimo limitado a 15/min; OAuth2 recomendado (token de 15 min) | CC BY 4.0 | **NOT_VERIFIED** | `READY_DOCUMENTS` |
+| UY | ARCE OCDS: `/ocds/rss`, `/ocds/rss/{AAAA}/{MM}`, `/ocds/record/{idcompra}` + fusión de releases | **VERIFIED** | **VERIFIED** (9/9 descargas válidas; 9/20 procedimientos del RSS) | **PARTIAL**: ventana rodante de 500 releases + feed mensual; sin cursor; deduplicación `id_compra+release_id` | Anónimo | Licencia de Datos Abiertos – Uruguay v0.1 | **NOT_VERIFIED** | `READY_DOCUMENTS` |
+| PE | OECE Contrataciones Abiertas OCDE/OCDS 1.1 (`/api/v1/releases`, `/api/v1/process`, `/api/v1/files`) + documentos Alfresco | **VERIFIED** | **VERIFIED** (23/25 descargas válidas; 33 docs en 20 procedimientos) | **VERIFIED** (orden reciente + watermark `publishedDate`; segunda ejecución: 0 nuevos) | Anónimo | CC BY 4.0 | **NOT_VERIFIED** (política de publicación disponible) | `READY_DOCUMENTS` |
 
-- **Licencias de datos:** **NOT_VERIFIED**. El material previo no documenta términos de uso o licencias de SECOP II, DNCP, ARCE u OECE. Confirmar cada fuente antes de redistribuir metadatos o documentos.
-- **Límites externos:** **NOT_VERIFIED**; no se midieron tasas, cuotas ni bloqueos de las fuentes.
-- **Límites técnicos del material previo:** documentados en `legacy/licitdata/docs/02-requirements/limitations-and-future-work.md` (identificadores `LIM-01` a `LIM-20`) y en `legacy/licitdata/backend/src/licitdata/shared/config.py`.
+Ningún país se declara `READY_FULL`: la licencia de los documentos originales es `NOT_VERIFIED` en CO, PY, UY y PE, y la campaña continua de 72 horas no se completó.
 
-## Reglas de trabajo
+### Métricas medidas con denominadores declarados
 
-- Usar únicamente API y conjuntos de datos oficiales; no raspar interfaces transaccionales ni evadir controles.
-- Las pruebas vivas son opt-in, acotadas y requieren autorización explícita y límites de transferencia.
-- Mantener credenciales, documentos brutos y evidencia inédita fuera de Git.
+| País | Procedimientos muestreados | Con documentos | URLs de archivo | Páginas HTML | Descargas intentadas | Descargas exitosas | Válidos/procesables | Con texto | Requieren OCR | Bytes descargados | Cobertura documental | Tasa de descarga |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
+| CO | 20 | 20 | 337 | 0 | 18 | 17 | 17 | 9 | 7 | 50 411 564 | 100,0 % | 94,4 % |
+| PY | 20 | 20 | 202 | 20 | 18 | 17 | 17 | 5 | 9 | 16 245 402 | 100,0 % | 94,4 % |
+| UY | 20 | 9 | 9 | 0 | 9 | 9 | 9 | 5 | 4 | 5 572 611 | 45,0 % | 100,0 % |
+| PE | 20 | 20 | 33 | 0 | 25 | 23 | 23 | 16 | 1 | 40 704 591 | 100,0 % | 92,0 % |
+
+- Cobertura documental = procedimientos con documentos / procedimientos muestreados.
+- Tasa de descarga = descargas exitosas / descargas de archivo intentadas (excluye omitidas por tamaño y páginas HTML).
+- El inventario acumulado de `research-repo` tiene **601 referencias**: CO 337, PY 202 archivos + 20 páginas HTML, UY 9, PE 33.
+- En total, 70 descargas de archivo intentadas, 66 procesables; 35 documentos con texto digital y 21 que requieren OCR; 112 934 168 bytes descargados (112,9 MB).
+- CO: el total de 337 referencias incluye 60 de la fase 0.2 y 277 de las 20 convocatorias activas muestreadas en la fase 0.3 (mediana 3, mínimo 1, máximo 88 por convocatoria).
+- Fuentes: `research-repo:reports/phase3/Final_Data_Acquisition_Report.md`, `Country_Readiness_Report.md`, `Methodological_Audit.md`, `results/phase3/document_inventory.csv` y `document_metrics.json`.
+
+## 3. Validaciones pendientes y bloqueos
+
+1. **OAuth de Paraguay:** el registro está documentado (`https://www.contrataciones.gov.py/datos/adm/signup`; solo pide correo), pero **no se creó cuenta ni aplicación**. Sin OAuth el límite anónimo es de 15 llamadas/minuto; el token OAuth dura 15 minutos y se obtiene con `POST /datos/api/v3/doc/oauth/token`. Acción humana pendiente. Evidencia: `research-repo:reports/phase3/Authentication_Requirements.md` y `Human_Actions_Required.md`.
+2. **Licencias documentales:** están `NOT_VERIFIED` para los documentos originales de CO, PY, UY y PE; las licencias de metadatos sí están verificadas. Requiere consulta a cada entidad / revisión de políticas de publicación. Evidencia: `research-repo:reports/phase3/Data_Licensing_Matrix.md`.
+3. **Campaña continua de 72 horas:** **no completada**. Solo se ejecutó una prueba corta de 2 ciclos/2 exitosos con 10 peticiones HTTP, 89 procedimientos nuevos, 0 errores y 650 285 bytes. El script preparado es `research-repo:scripts/p3_campaign.py start --hours 72 --interval 1800`. Evidencia: `research-repo:reports/phase3/Continuous_Operation_Report.md`.
+4. **Descargas y límites pendientes:** archivos masivos CSV/XLSX de Perú no probados; descarga de archivos > 6 MB de Paraguay no verificada; caché persistente y posible cursor de Uruguay pendientes de implementar; Colombia requiere User-Agent de navegador y tiene el portal HTML con WAF/reCAPTCHA; Chile y Ecuador requieren solicitudes institucionales (fuera del alcance inicial).
+5. **Prueba pagada opcional de Apify:** no autorizada ni ejecutada; presupuesto máximo propuesto USD 1,62 (tope USD 5,00) para Ecuador. No aporta documentos.
+6. **Textos legales:** faltan leer y registrar las políticas de publicación de PE y PY, la licencia por dataset de Colombia y la política de ARCE. Evidencia: `research-repo:docs/legal/legal_analysis.md`.
+
+## 4. Evidencia, seguridad y límites de publicación
+
+- Se revisaron los informes, código, pruebas y evidencia de las tres fases y se generó un manifiesto privado con hashes SHA-256 de los 1 424 archivos rastreados del `research-repo` (fuera de Git).
+- Escaneo de credenciales en los archivos de texto del `research-repo`: 1 254 archivos escaneados, **0 coincidencias** con patrones de tokens/claves de alta confianza (GitHub, AWS, OpenAI-compatible, Slack, JWT, clave privada, Apify). Los archivos binarios y muestras descargadas no se escanearon como texto.
+- Material **no** apto para migrar sin revisión: `samples/` (172 MB de documentos oficiales descargados), `evidence/` (125 MB de respuestas crudas, metadatos y logs), `.venv/`, `.atl/` y cachés. Pueden contener datos personales o documentos cuya redistribución no esté autorizada.
+- El `research-repo` declara evidencias redactadas (`<redacted:Nchars>`), pero su `.gitignore` solo excluye `env.local`; no ignora `.env` ni `.env.*`. Si se migra código, agregar exclusiones antes de configurar credenciales.
+- No se ejecutaron pruebas externas ni despliegues en este monorepo. La copia de código reutilizable se propone en [docs/architecture/MIGRATION_PLAN.md](../../docs/architecture/MIGRATION_PLAN.md) y no fue ejecutada.
+
+## 5. Inventario de reutilización
+
+Ver [docs/architecture/MIGRATION_PLAN.md](../../docs/architecture/MIGRATION_PLAN.md) para conectores, modelos, mecanismos de sincronización, scripts, tests y secuencia de migración selectiva.

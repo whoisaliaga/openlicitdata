@@ -14,7 +14,7 @@ Este documento ordena el trabajo del [ROADMAP](ROADMAP.md) y del [BACKLOG](BACKL
 
 | Fase | Hito del roadmap | Estado | Próxima acción autorizada |
 |---|---|---|---|
-| 0 | Fuentes de datos | P0-01 y P0-02 completas; P0-03 parcial/bloqueada | Validar licencias y OAuth PY con autorización antes de pruebas vivas |
+| 0 | Fuentes de datos | P0-01 y P0-02 completas; P0-03 parcial/bloqueada; P0-07 con plan de migración PROPOSED | Validar licencias documentales y OAuth PY con autorización; decidir ADR antes de migrar código |
 | 1 | Reformulación de tesis | Pendiente de asesor (P0-04) | Acordar título, problema, objetivos y alcance con asesor/coautor |
 | 2 | Producto | Borrador PROPOSED (P0-05) | Revisar y aprobar PRD con MVP, cuotas, costos y privacidad |
 | 3 | Literatura | Protocolo PROPOSED (P0-06) | Completar búsqueda, referencias verificadas y matriz de antecedentes |
@@ -37,14 +37,18 @@ Este documento ordena el trabajo del [ROADMAP](ROADMAP.md) y del [BACKLOG](BACKL
   - [x] Listado de archivos autorizados para publicar aprobado por el propietario (todo el material rastreado salvo lo excluido por `.gitignore`).
   - [x] Importación verificada: 621 archivos en `legacy/licitdata/`, hashes coincidentes, sin `.git/` ni `.atl/`, escaneo de credenciales sin hallazgos.
 - **P0-02 (completa).** Evidencia de Fase 0 manifiestada y resumida de forma autorizada:
-  - [x] Manifiesto privado con hashes, revisión y fuentes (13 evidencias, fuera de Git).
-  - [x] Resumen autorizado en `research/data-sources/README.md`.
+  - [x] Repositorio independiente de investigación revisado: fases 0.1, 0.2 y 0.3, rama `master`, commit `04acc5f5aba44c975473c33d460f042f9b879279`.
+  - [x] Manifiesto privado con hashes SHA-256 de 1 424 archivos rastreados y de evidencias seleccionadas, fuera de Git.
+  - [x] Resumen autorizado consolidado de CO/PY/UY/PE en `research/data-sources/README.md`.
+  - [x] Distinción documentada entre validación experimental de la fuente e implementación dentro de LicitData.
   - [x] Original preservado fuera de Git.
 - **P0-03 (parcial / bloqueada).** Pendientes de fuentes:
-  - [x] Sincronización documentada: solo Colombia/SECOP II (`SYNC_DIAS_ATRAS=2`, `SYNC_INTERVAL_HOURS=24`).
-  - [x] Límites técnicos documentados a partir de `legacy/licitdata/docs/02-requirements/limitations-and-future-work.md` y `shared/config.py`.
-  - [x] Bloqueos explícitos: PY/UY/PE sin implementación en material previo; OAuth PY NOT_VERIFIED; licencias y límites externos NOT_VERIFIED.
-  - [ ] Validación viva de fuentes: requiere autorización explícita adicional; no ejecutada.
+  - [x] Estado consolidado: CO/PY/UY/PE con metadatos y documentos verificados en muestras; CL solo metadatos; EC bloqueado.
+  - [x] Sincronización documentada: CO `fecha_carga`; PY ventana de fechas; UY ventana rodante de 500 releases + feed mensual sin cursor; PE `publishedDate`.
+  - [x] Límites técnicos documentados a partir de `research-repo` y `legacy/licitdata/docs/02-requirements/limitations-and-future-work.md`.
+  - [x] Licencias de metadatos verificadas y licencias documentales NOT_VERIFIED en CO/PY/UY/PE.
+  - [x] Bloqueos explícitos: OAuth PY no creado; campaña de 72 h no completada; descargas masivas de PE y archivos > 6 MB de PY no validadas; CL/EC requieren solicitud institucional.
+  - [ ] Validación viva adicional de fuentes: requiere autorización explícita; no ejecutada en esta tarea.
 
 ### Fase 1 — Reformulación de tesis
 
@@ -57,7 +61,7 @@ Este documento ordena el trabajo del [ROADMAP](ROADMAP.md) y del [BACKLOG](BACKL
 
 - **P0-05 (borrador PROPOSED).** `docs/product/PRD.md` contiene MVP, usuarios, cuotas heredadas como propuestas, privacidad, criterios de salida y decisiones abiertas.
 - **P0-06 (protocolo PROPOSED).** `research/literature-review/PROTOCOL.md`; faltan búsquedas, referencias verificadas y matriz de antecedentes.
-- **P0-07 (análisis PROPOSED).** `docs/architecture/LEGACY_MAPPING.md`; faltan requisitos medibles, análisis de alternativas y ADR aceptados.
+- **P0-07 (análisis PROPOSED).** `docs/architecture/LEGACY_MAPPING.md` y `docs/architecture/MIGRATION_PLAN.md` con inventario de conectores, modelos, sincronización, scripts y secuencia de migración selectiva; faltan requisitos medibles, análisis de alternativas y ADR aceptados.
 - Toda decisión técnica pendiente se documenta como propuesta, nunca como hecho aprobado.
 
 ### Fases 5–8 — Implementación, IA, escritorio y evaluación
