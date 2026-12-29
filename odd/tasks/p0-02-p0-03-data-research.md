@@ -19,11 +19,18 @@ Feature branch: `docs/p0-01-import-inventory`
 
 | ID | Specs | Task | Route | Commit |
 |---|---|---|---|---|
-| T1 | S1-S3 | Survey research repo phases 0.1-0.3 and consolidate CO/PY/UY/PE results | inline | pending |
-| T2 | S4-S6 | Inventory reusable code and write selective migration plan | inline | pending |
-| T3 | S5 | Document pending validations and blockers | inline | pending |
-| T4 | S7 | Update public docs, PROJECT_STATUS, BACKLOG and PHASE_PLAN | inline | pending |
-| T5 | S8-S10 | Run checks, review publication safety, commit and push | inline | pending |
+| T1 | S1-S3 | Survey research repo phases 0.1-0.3 and consolidate CO/PY/UY/PE results | inline | `cfb825e` |
+| T2 | S4-S6 | Inventory reusable code and write selective migration plan | inline | `cfb825e` |
+| T3 | S5 | Document pending validations and blockers | inline | `cfb825e` |
+| T4 | S7 | Update public docs, PROJECT_STATUS, BACKLOG and PHASE_PLAN | inline | `cfb825e` |
+| T5 | S8-S10 | Run checks, review publication safety, commit and push | inline | `cfb825e` |
+
+## Slice boundary
+
+The earlier import (`3ea1845`..`6da1e94`) is far above the ~400 authored
+changed lines guideline and is recorded as domain slices in
+`odd/tasks/import-previous-material.md`. This P0-02/P0-03 consolidation is a
+documentation-only slice (`cfb825e`) and does not migrate code.
 
 ## Log
 
