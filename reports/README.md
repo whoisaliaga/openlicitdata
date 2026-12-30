@@ -57,4 +57,5 @@ Las afirmaciones se clasifican como **VERIFIED**, **DOCUMENTED**, **PARTIAL**, *
 | Fase | Informe | Estado |
 |---|---|---|
 | INF-03.0 | [INF-03.0-REPORT.md](infrastructure/INF-03.0-REPORT.md) | Revisado por ChatGPT; base de la autorización de INF-03.1 |
-| INF-03.1 | [INF-03.1-REPORT.md](infrastructure/INF-03.1-REPORT.md) | Completado; pendiente de revisión de ChatGPT |
+| INF-03.1 | [INF-03.1-REPORT.md](infrastructure/INF-03.1-REPORT.md) | Completado; revisado por ChatGPT (base de autorización de INF-03.2) |
+| INF-03.2 | [INF-03.2-REPORT.md](infrastructure/INF-03.2-REPORT.md) | Completado estáticamente; no desplegado; pendiente de revisión de ChatGPT |
