@@ -44,3 +44,17 @@ Priorizar la titulación y la validez experimental sobre el número de funcional
 3. Revisar diff, secretos y datos sensibles. No agregar todo indiscriminadamente.
 4. Crear commit descriptivo y rama/PR según autorización. No hacer push a main, merge, publicación o cambios de visibilidad sin permiso.
 5. Reportar resultado, archivos, comandos, pruebas, limitaciones, bloqueos y siguiente paso.
+
+## Protocolo de colaboración con ChatGPT
+
+Al finalizar cada fase autorizada se generará un informe de progreso con el formato obligatorio documentado en `reports/README.md`, y se actualizará `reports/LATEST.md` con la última fase, su estado, fecha, rama, referencia al informe, resumen, bloqueos y siguiente actividad propuesta.
+
+Los informes completos que contengan información privada se conservarán en `~/workspace/private/reports/`. Solo las versiones sanitizadas y autorizadas se incorporarán a `reports/` y a Git; nunca se publicarán secretos, credenciales, claves, tokens, datos personales, manuscritos privados, configuraciones institucionales sensibles ni evidencias no autorizadas.
+
+Los commits serán descriptivos y usarán Conventional Commits cuando corresponda. Los informes no se mezclarán con cambios funcionales o de infraestructura sin una justificación clara.
+
+Antes de cualquier publicación se ejecutarán los controles de seguridad de publicación disponibles, se revisará el diff, los objetos nuevos y el historial que sería enviado, y solo se publicarán ramas y contenidos expresamente autorizados. Un escaneo sin secretos no constituye autorización por sí solo. Ante cualquier duda de seguridad o derechos de publicación, se detendrá el push y se presentará el bloqueo.
+
+La publicación de informes de progreso se realizará en la rama independiente `reports/progress`, creada desde una base remota previamente autorizada y, cuando corresponda, en un worktree separado. No se fusionará la rama de desarrollo con historial pendiente de remediación ni se hará cherry-pick de commits que incorporen archivos no autorizados. No se hará force push, reescritura de historial, merge a `main` ni cambio de visibilidad sin autorización expresa.
+
+Al concluir una publicación se comunicará al investigador la rama, el commit publicado, el estado del push, la URL del informe y el resultado de los controles de publicación.
