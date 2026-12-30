@@ -2,28 +2,28 @@
 
 | Campo | Valor |
 |---|---|
-| Última fase ejecutada | INF-03.0 — reconocimiento del entorno y preparación del despliegue |
-| Estado de la fase | COMPLETADA (diagnóstico y planificación); INF-03.1 no iniciada |
-| Fecha | 2026-12-30 (verificación UTC 2026-12-30T00:45:18Z) |
+| Última fase ejecutada | INF-03.1 — instalación y validación de infraestructura base |
+| Estado de la fase | COMPLETADA dentro del alcance autorizado; INF-03.2 no iniciada |
+| Fecha | 2026-12-30 (UTC) |
 | Rama | `reports/progress` |
-| Informe | [INF-03.0-REPORT.md](infrastructure/INF-03.0-REPORT.md) |
+| Informe | [INF-03.1-REPORT.md](infrastructure/INF-03.1-REPORT.md) |
 
 ## Resumen de resultados
 
-- **VERIFIED:** Ubuntu 24.04.5 LTS, KVM, 6 vCPU, 15 GiB RAM, 8 GiB swap, 265 GiB libres; Gentle Shell `5.4.0` / Pi `1.12.0` ejecutándose directamente en VNRT.
-- **VERIFIED:** OpenLicitData en `docs/vnrt-migration`, HEAD `f33c284`, limpio e íntegro; Data Research en `master`, HEAD `04acc5f5`, limpio e íntegro.
-- **VERIFIED:** Docker Engine, Compose, Buildx y containerd ausentes; seis pruebas Compose pendientes por esa causa.
-- **VERIFIED:** dependencias reconstruidas compatibles; implementación real solo en `legacy/licitdata/`.
-- **DOCUMENTED:** ADR-001 y ADR-002 aceptados; ADR-003 a ADR-012 propuestos.
-- **PROPOSED:** Etapa A de INF-03.1 limitada a instalar y verificar Docker, previa autorización.
+- **VERIFIED:** Docker Engine 29.10.2, Compose 5.8.1, Buildx 0.39.1 y containerd 2.4.3 instalados desde el repositorio oficial; `docker` y `containerd` activos.
+- **VERIFIED:** Poppler 24.02.0, Tesseract 5.3.4 con `eng`/`spa`/`osd`; OCR local sintético reconocido correctamente.
+- **VERIFIED:** Node 22.24.0 en OpenLicitData (`docs/vnrt-migration` y `legacy/licitdata/frontend`) y Node 24.24.0 para Gentle Shell mediante fnm, `.node-version` y wrapper; Node 26/18 preservados.
+- **VERIFIED:** 56 pruebas de configuración Compose passed; backend offline **640 passed, 417 deselected**, cobertura **78,03 %**.
+- **VERIFIED:** UFW activo, SSH preservado, sin puertos nuevos de aplicación; Nginx/Ollama sin cambios.
+- **VERIFIED:** prueba `hello-world` ejecutada sin publicar puertos; journal del daemon registra descarga y eliminación.
+- **PARTIAL:** `ubuntu` no está en el grupo `docker`; operaciones directas sobre el daemon requieren `sudo`.
 
 ## Bloqueos
 
-- Instalación de Docker pendiente de autorización y `sudo` interactivo.
-- Implementación definitiva condicionada por ADR propuestos.
-- Historial de la rama de desarrollo con publicación congelada por remediación pendiente.
-- Autenticación de escritura GitHub no disponible en el entorno verificado; el push solo puede completarse con una credencial válida sin exponerla.
+- **Parcial operativo:** acceso al socket Docker sin `sudo` no disponible; agregar `ubuntu` al grupo `docker` queda como decisión separada por implicar privilegios equivalentes a root.
+- **No bloqueante:** salida literal de `hello-world` no capturada por el agente; evidencia del daemon disponible.
+- **De fase:** INF-03.2 no iniciada; requiere revisión de ChatGPT y autorización.
 
 ## Siguiente actividad propuesta
 
-Revisión de INF-03.0 por ChatGPT y decisión del investigador sobre la Etapa A de INF-03.1. **No iniciar INF-03.1 hasta recibir autorización.**
+Revisar INF-03.1 en GitHub y decidir el modelo de acceso a Docker para la siguiente fase. **No iniciar INF-03.2 hasta recibir autorización.**

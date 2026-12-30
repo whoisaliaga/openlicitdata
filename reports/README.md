@@ -51,3 +51,10 @@ Las afirmaciones se clasifican como **VERIFIED**, **DOCUMENTED**, **PARTIAL**, *
 - Antes del push se ejecuta `python3 scripts/check_publication_safety.py` cuando esté disponible en la copia de trabajo, se revisa el diff, los objetos nuevos y el historial que sería publicado.
 - Un escaneo sin secretos no constituye por sí solo autorización: ante cualquier duda de seguridad o derechos de publicación, se detiene el push y se presenta el bloqueo.
 - Solo se publican ramas y contenidos expresamente autorizados. No se hace force push, reescritura de historial, merge a `main` ni cambio de visibilidad.
+
+## Informes publicados
+
+| Fase | Informe | Estado |
+|---|---|---|
+| INF-03.0 | [INF-03.0-REPORT.md](infrastructure/INF-03.0-REPORT.md) | Revisado por ChatGPT; base de la autorización de INF-03.1 |
+| INF-03.1 | [INF-03.1-REPORT.md](infrastructure/INF-03.1-REPORT.md) | Completado; pendiente de revisión de ChatGPT |
