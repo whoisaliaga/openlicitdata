@@ -19,7 +19,7 @@
 
 ## Bloqueos
 
-- **Decisión humana pendiente:** acceso operativo a Docker (`sudo` interactivo, grupo `docker` autorizado o rootless). No se agregó `ubuntu` al grupo ni se modificó el socket.
+- **Resuelto (2026-12-30):** acceso operativo a Docker mediante grupo `docker`, autorizado por el investigador para esta VM dedicada y validado sin `sudo` (`id` con `987(docker)`, `docker version` 29.10.2, `docker compose version` v5.8.1, `config --quiet` exit 0, sin contenedores/redes/volúmenes de datos). No se modificaron `sudoers`, `NOPASSWD` ni el socket.
 - **De fase:** INF-04.1 no iniciada; requiere revisión de ChatGPT y autorización.
 - **No bloqueante:** digest de MinIO pendiente; `_FILE`/healthchecks reales y backup/restauración no ejecutados; no se desplegaron servicios.
 

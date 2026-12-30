@@ -109,7 +109,7 @@ No se ejecutó `docker compose up`, no se descargaron imágenes adicionales y no
 
 - **VERIFIED:** `ubuntu` no pertenece al grupo `docker`; socket `root:docker`; `docker info` directo falla por permisos.
 - **VERIFIED:** Docker Engine 29.10.2, Compose v5.8.1 y Buildx v0.39.1 disponibles.
-- **PROPOSED / BLOQUEADO:** el modelo de acceso operativo queda pendiente de decisión explícita: `sudo` interactivo, grupo `docker` (requiere autorización institucional y del investigador; no se ejecutó `usermod`) o rootless. No se modificaron `sudoers`, `NOPASSWD`, socket ni grupos.
+- **PROPOSED / BLOQUEADO (resuelto el 2026-12-30):** el modelo de acceso operativo quedó pendiente de decisión explícita en esta fase: `sudo` interactivo, grupo `docker` (requiere autorización institucional y del investigador; no se ejecutó `usermod`) o rootless. No se modificaron `sudoers`, `NOPASSWD`, socket ni grupos. **Actualización:** el investigador autorizó el grupo `docker` y lo validó; ver §19.
 
 ### 8.2 Node y Poppler
 
@@ -195,7 +195,7 @@ No se ejecutó `docker compose up`, no se descargaron imágenes adicionales y no
 
 ## 13. Bloqueos
 
-- **Decisión humana pendiente:** modelo de acceso operativo a Docker.
+- **Resuelto (2026-12-30):** modelo de acceso operativo a Docker: grupo `docker` autorizado por el investigador y validado sin `sudo`; ver §19.
 - **Bloqueo de fase:** INF-04.1 no autorizada.
 - **No bloqueante:** backup/restauración y healthchecks reales quedan para el despliegue autorizado.
 - **No bloqueante:** digest de MinIO y verificación de soporte `_FILE` en la imagen fijada.
@@ -222,7 +222,7 @@ No se ejecutó `docker compose up`, no se descargaron imágenes adicionales y no
 
 1. Publicar la actualización de `reports/progress` y verificar SHA remoto.
 2. Revisar INF-03.2 en GitHub.
-3. Decidir modelo de acceso a Docker y autorizar INF-04.1 por separado.
+3. Modelo de acceso a Docker ya decidido (grupo `docker`, validado el 2026-12-30); autorizar INF-04.1 por separado tras la revisión.
 4. No desplegar servicios, no consumir APIs externas y no modificar Nginx/Ollama sin autorización específica.
 
 ## 17. Referencias a evidencias reproducibles
@@ -235,3 +235,12 @@ No se ejecutó `docker compose up`, no se descargaron imágenes adicionales y no
 - Base de informes: `reports/progress`, con INF-03.1 en `180d8090a137e7706c08653cb968cfd7e72e3f10e444dcf77ebb170faf3f5894`.
 - Documentación: `docs/development/SECRET_MANAGEMENT.md`, `docs/development/VNRT_SETUP.md`, `docs/development/TOOLCHAIN.md`, `docs/architecture/SECURITY_ARCHITECTURE.md`, `docs/architecture/RESOURCE_REQUIREMENTS.md`.
 - Controles: `scripts/check_workspace.py`, `scripts/check_publication_safety.py`, `git diff --check`.
+
+## 19. Actualización (2026-12-30): acceso a Docker resuelto
+
+- **Decisión:** el investigador autorizó el modelo de grupo `docker` para esta VM dedicada y ejecutó manualmente `sudo usermod -aG docker "$(id -un)"`; después reabrió la sesión SSH y Gentle Shell.
+- **VERIFIED (sin `sudo`):** `id` incluye `987(docker)`; `docker version` servidor 29.10.2; `docker compose version` v5.8.1; `docker info` con driver `overlayfs`, cgroup `systemd`, raíz `/var/lib/docker` y `0` contenedores; `docker ps -a` vacío; `docker image ls` solo `hello-world:latest`; `docker network ls` solo `bridge`, `host`, `none`; `docker volume ls` vacío.
+- **VERIFIED:** `docker compose --env-file ~/workspace/private/credentials/infra-pilot.env -f infrastructure/compose/compose.yaml config --quiet` y el mismo comando con `compose.admin.yaml`: exit 0; servicios `postgres`, `redis`, `minio`.
+- **Riesgo aceptado:** el grupo `docker` equivale a privilegios de root sobre el host; queda documentado en `docs/architecture/SECURITY_ARCHITECTURE.md`.
+- **Límites intactos:** no se ejecutó `docker compose up`; no se crearon redes, volúmenes, bases ni contenedores de datos; no se modificaron `sudoers`, `NOPASSWD`, el socket, UFW, Nginx ni Ollama, y no se publicaron puertos.
+- **Estado:** el bloqueo de acceso a Docker queda resuelto. Siguen pendientes la revisión de ChatGPT, la autorización explícita de INF-04.1, el digest de MinIO, el ensayo de backup/restauración y las métricas reales de consumo.
